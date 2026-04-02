@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Novel - The Biocontrol System</title>
+    <style>
+        /* Gaya Dasar */
+        body { font-family: 'Georgia', serif; line-height: 1.8; background-color: #fdf6e3; color: #5c4b37; margin: 0; padding: 20px; }
+        .container { max-width: 800px; margin: 40px auto; background: #ffffff; padding: 50px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.05); border: 1px solid #e0d7c1; position: relative; }
+
+        /* Halaman Sampul */
+        #halaman-sampul { text-align: center; }
+        #halaman-sampul h1 { font-size: 2.5em; color: #8b4513; margin-bottom: 10px; text-transform: uppercase; }
+        .btn-mulai { padding: 15px 40px; font-size: 1.2em; background-color: #d35400; color: white; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; transition: 0.3s; }
+        .btn-mulai:hover { background-color: #e67e22; transform: scale(1.05); }
+
+        /* Halaman Cerita */
+        #halaman-cerita { display: none; }
+        .label-season { font-weight: bold; color: #d35400; text-transform: uppercase; letter-spacing: 2px; display: block; margin-bottom: 5px; text-align: center; }
+        h1#judul-bab { color: #8b4513; text-align: center; font-size: 2em; margin-bottom: 30px; border-bottom: 2px solid #eee; padding-bottom: 10px; }
+
+        /* Gaya Sub-judul yang diperkecil, hitam, dan tebal */
+        #konten-cerita h3 {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.05em; /* Ukuran diperkecil (hampir sama dengan teks biasa) */
+            color: #000000;    /* Warna hitam pekat */
+            margin: 25px 0 15px 0;
+            text-transform: uppercase;
+            padding: 5px 0;
+            display: block;
+            letter-spacing: 1px;
+        }
+
+        #konten-cerita { font-size: 1.15em; text-align: justify; white-space: pre-line; }
+
+        /* Navigasi */
+        .pilih-bab-container { text-align: right; margin-bottom: 20px; }
+        select { padding: 5px; border-radius: 5px; border: 1px solid #ccc; font-family: inherit; }
+        .navigasi { display: flex; justify-content: space-between; margin-top: 40px; padding-top: 20px; border-top: 1px solid #eee; }
+        button.nav-btn { padding: 12px 25px; cursor: pointer; border: none; background: #8b4513; color: white; border-radius: 30px; font-weight: bold; }
+        button.nav-btn:disabled { background: #d3d3d3; cursor: not-allowed; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- LAYAR SAMPUL -->
+    <div id="halaman-sampul">
+        <p>Selamat Datang</p>
+        <h1>REVISED WORLD BUILDING:<br>THE BIOCONTROL SYSTEM</h1>
+        <p>Oleh: Josua Situmorang</p>
+        <br>
+        <button class="btn-mulai" onclick="mulaiCerita()">MULAI BACA: SEASON 1</button>
+    </div>
+
+    <!-- HALAMAN CERITA -->
+    <div id="halaman-cerita">
+        <div class="pilih-bab-container">
+            <select id="select-bab" onchange="pilihBabLangsung(this.value)"></select>
+        </div>
+
+        <span class="label-season">Season 1: Kebangkitan</span>
+        <h1 id="judul-bab">Memuat...</h1>
+
+        <!-- Isi Cerita (Tempat h3 dan Teks Muncul) -->
+        <div id="konten-cerita"></div>
+
+        <div class="navigasi">
+            <button id="btn-sebelumnya" class="nav-btn" onclick="gantiBab(-1)">« Sebelumnya</button>
+            <button id="btn-berikutnya" class="nav-btn" onclick="gantiBab(1)">Selanjutnya »</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const daftarCerita = [
+        { 
+            judul: "BAB 1: MEMULAI DARI KEHAMPAAN", 
+            isi: `<h3>DUNIA NYATA: PINGGIRAN SEKTOR TERLARANG</h3>
+Kael terbatuk saat debu dari atap seng rumah lamanya jatuh menimpa wajahnya. Di luar, suasana sangat tenang—terlalu tenang. Robot-robot pemerintah berbentuk laba-laba raksasa merayap di pepohonan hutan lindung, memastikan tidak ada dahan yang patah tanpa izin sistem. Di dunia ini, alam dipuja, robot bekerja, dan manusia yang gagal seperti Kael... perlahan dilupakan.
+Kael menatap perutnya yang keroncongan. Satu-satunya makanan yang tersisa adalah sisa Nano-Loaf yang sudah mengeras. Ia tidak punya Z-Points untuk memesan pasokan baru dari korporasi.
+Ia menatap Cincin Teleport peraknya yang kusam di atas meja kayu yang rapuh. Benda itu utuh, tapi kosong. Semua aset, tingkat level, dan kejayaannya sebagai ksatria telah lenyap.
+"Jika aku tidak menghasilkan poin malam ini, aku akan mati kelaparan sebelum minggu depan," bisiknya serak.
+Dengan tangan gemetar, ia memasang cincin itu. Sarafnya berdenyut pedih saat jarum halus cincin menusuk kulitnya—tanda bahwa perangkat ini sudah tua dan butuh kalibrasi.
+<h3>DUNIA GAME [AETHELGARD]: ZONA PEMBUANGAN</h3>
+Kael terbangun bukan di sebuah istana awan, melainkan di hamparan sampah digital yang tak berujung. Langitnya berwarna abu-abu statis. Ini adalah tempat di mana data yang rusak, item yang patah, dan karakter yang dihapus dibuang sebelum benar-benar dimusnahkan oleh sistem.
+[STATUS: PLAYER LEVEL 0]
+[CLASS: NONE]
+[HP: 10/10]
+Kael mencoba memanggil pedang kesatria miliknya. Nihil. Ia mencoba menggunakan skill tebasan kilatnya. Gagal. Ia hanyalah pria lemah dengan pakaian pemula yang compang-camping.
+Tiba-tiba, seekor Scrap-Rat (Tikus Sampah) level 1 muncul dari tumpukan logam. Matanya merah glatik, dan taringnya terbuat dari serpihan kode tajam. Tikus itu melompat ke arah Kael.
+"Sial!" Kael berguling di atas tumpukan besi tua, lengannya tergores tajam.
+[DAMAGE RECEIVED: -2 HP]
+[TEXT DAMAGE: 2 (WHITE)]
+Kael mencari senjata di sekitarnya. Tangannya meraih sebuah gagang logam yang patah. Itu adalah sisa-sisa Drone Pengumpul yang sudah hancur setengahnya. Saat jemarinya menyentuh benda mati itu, sebuah sensasi panas mengalir dari otaknya menuju ujung jarinya
+[SKILL UNIK TERBANGKITKAN: DIVINE REPAIR (RANK: ???)]
+Cahaya emas yang sangat tipis—hampir tak terlihat—merambat ke drone yang patah itu. Bagian-bagian yang terpisah tiba-tiba tertarik secara magnetis, menyatu kembali dengan presisi yang mustahil. Sensor drone yang pecah kembali utuh dan bersinar putih bersih.
+[PROSES PERBAIKAN BERHASIL]
+[ITEM: MK-1 RECON DRONE (FIXED)]
+[STATUS: TERHUBUNG KE SYARAF KAEL]
+Tanpa instruksi manual, Kael merasakan drone itu seolah menjadi mata ketiganya. Dengan satu perintah mental, drone itu meluncur dengan kecepatan tinggi dan menghantam kepala Scrap-Rat hingga meledak menjadi partikel debu.
+[EXP RECEIVED: +5]
+[Z-POINTS RECEIVED: 0.01]
+Kael jatuh terduduk, napasnya memburu. Kemenangan kecil atas tikus level 1 itu terasa lebih berat daripada membunuh naga di masa lalunya. Skill [Repair] ini mengonsumsi energi mental yang sangat besar.
+Ia menatap drone kecil yang melayang setia di sampingnya. Di kejauhan, ia melihat menara megah Serikat Tri-Apex yang menjulang tinggi di peta dunia. Ia belum tahu bagaimana ia bisa sampai di titik rendah ini—ingatannya tentang malam pengkhianatan itu masih terkunci oleh trauma sistem—tapi satu hal yang pasti:
+Dunia menganggapnya sampah, dan ia baru saja menemukan kekuatan untuk mengendalikan sampah tersebut.
+"0.01 poin," Kael menatap perolehan koinnya yang menyedihkan. "Satu langkah menuju hidup. Seribu langkah menuju balas dendam."`
+        },
+        { 
+            judul: "BAB 2: RONGSOKAN YANG BERBICARA", 
+            isi: `<h3>Dunia Nyata Sektor Pinggiran (Gubuk Kael)</h3>
+Kael membuka matanya dengan sentakan hebat. Keringat dingin membasahi kausnya yang tipis. Rasa lapar yang melilit di perutnya terasa makin nyata setelah ia keluar dari sinkronisasi saraf Aethelgard. Ia melirik saldo di layar monitor kecilnya: 0.01 Z-Point.
+"Bahkan tidak cukup untuk membeli segelas air bersih," bisiknya parah.
+Di luar, robot pemelihara pemerintah—sebuah unit mekanis berbentuk rusa besar—berjalan tanpa suara di depan rumahnya, memangkas dahan pohon dengan laser presisi. Dunia nyata begitu teratur, begitu tenang, namun bagi Kael yang tidak memiliki poin, ketenangan ini adalah hukuman mati yang lambat.
+Ia harus kembali masuk. Ia harus mencari sesuatu yang bisa dijual ke Pasar Loak Digital.
+Dunia Game [Aethelgard] – Zona Pembuangan (The Scrapyard)
+Kael kembali muncul di tengah tumpukan besi tua. Drone kecil yang ia perbaiki sebelumnya, MK-1 Recon, masih melayang setia di sampingnya, meski cahayanya sedikit meredup.
+"Cari sesuatu yang masih memiliki sirkuit inti," perintah Kael secara mental.
+Drone itu meluncur, memindai gundukan sampah digital. Setelah beberapa menit, drone itu berhenti di depan sebuah tumpukan besar yang tertimbun sisa-sira baju zirah pemain level rendah yang hancur. Kael menggali dengan tangan kosong hingga jemarinya lecet.
+Di sana, ia menemukan sebuah Sarung Tangan Mekanik (Gauntlet) yang sudah berkarat dan terputus kabel-kabel sarafnya.
+[ITEM TERDETEKSI: RUSTED POWER GLOVE (TRASH)]
+[KONDISI: 12% - TIDAK DAPAT DIGUNAKAN]
+Kael menarik napas dalam. Ia memfokuskan pikirannya. Visualisasi di otaknya mencoba menyatukan kembali serat-serat optik yang putus di dalam sarung tangan itu.
+[SKILL ACTIVATED: DIVINE REPAIR]
+[MANA COST: 8/10]
+[WARNING: MENTAL STRAIN DETECTED!]
+Cahaya emas merayap pelan. Kael merasakan denyut nadi di pelipisnya berdetak kencang. Di dunia nyata, tubuhnya mulai gemetar. Secara perlahan, karat pada sarung tangan itu rontok, digantikan oleh lapisan logam hitam yang berkilau.
+[REPAIR SUCCESS!]
+[ITEM EVOLVED: KINETIC BREAKER (RANK: COMMON+)]
+[EFFECT: MENGUATKAN PUKULAN FISIK 5X LIPAT]
+[KONTROL: SYARAF TERHUBUNG]
+Kael memasang sarung tangan itu ke tangan kanannya. Rasanya berat, tapi sangat bertenaga. Tiba-tiba, dari balik tumpukan sampah, muncul tiga Scrap-Hounds—anjing mekanis liar level 3 yang biasanya dihindari pemain level rendah.
+Anjing-anjing itu menggeram, sirkuit di leher mereka memercikkan listrik merah.
+GRRR... BARK!
+Satu anjing melompat ke arah leher Kael. Kael tidak menghindar. Ia mengepalkan tangan kanannya yang kini terbungkus Kinetic Breaker.
+"Hancur!"
+BOOM!
+Pukulan Kael menghantam moncong anjing itu. Bukan sekadar damage biasa, tapi tekanan kinetik dari sarung tangan itu membuat kepala anjing mekanis itu remuk menjadi kepingan logam.
+[CRITICAL DAMAGE: 150!]
+[TEXT DAMAGE: 150 (GOLD)]
+[EXP: +20]
+Dua anjing lainnya mencoba menyerang dari samping, namun drone MK-1 miliknya menembakkan laser pengalih perhatian, memberi celah bagi Kael untuk menghantam tanah. Getaran kinetiknya membuat kedua anjing itu terpental dan hancur seketika.
+[LEVEL UP: 1 -> 2]
+[Z-POINTS EARNED: 0.15]
+Kael jatuh berlutut, napasnya tersengal-sengal. Pandangannya mulai kabur. Mengoperasikan dua alat yang diperbaiki secara bersamaan menguras daya otaknya dengan sangat cepat.
+"Hanya... sedikit lagi..."
+Ia mengambil inti energi dari bangkai anjing mekanis itu. Di pasar loak, inti ini bernilai 0.50 Z-Point. Cukup untuk satu Nano-Loaf kualitas rendah di dunia nyata.
+Sambil menyeret tubuhnya yang lelah, Kael melihat sebuah notifikasi sistem yang muncul secara misterius di pojok matanya—sebuah fragmen memori yang terkunci:
+[FLASHBACK FRAGMENT UNLOCKED: 1%]
+Suara wanita yang sangat ia kenal bergema di kepalanya: "Maaf Kael, tapi masa depan Tri-Apex tidak butuh orang yang terlalu lambat seperti kau..."
+Kael memegang kepalanya yang sakit. "Elena..."
+Nama itu memicu amarah yang memberi Kael tenaga tambahan. Ia tidak akan mati di sini. Ia akan memperbaiki setiap rongsokan di zona ini hingga ia memiliki tentara yang cukup besar untuk mengetuk gerbang Sektor Elite.
+`
+        },
+        {
+            judul: "BAB 3: NEGOSIASI DI PASAR BAWAH TANAH", 
+            isi: `
+            Dunia Nyata – Sektor Pinggiran
+Kael mencabut jarum saraf dari pergelangan tangannya. Kepalanya berdenyut hebat, efek dari overload mental saat mengendalikan dua perangkat sekaligus. Ia melirik jam dinding tua yang berdetak lambat. Sudah enam jam ia berada di dalam Aethelgard.
+"Sial... aku harus makan sekarang, atau sarafku akan permanen rusak," gumamnya.
+Ia membuka portal belanja dasar di layar monitornya. Harga satu potong Nano-Loaf kualitas terendah adalah 0.50 Z-Points. Saldonya saat ini? Hanya 0.16. Tanpa makanan, tubuh fisiknya tidak akan kuat melakukan dive (sinkronisasi) lagi malam ini.
+Kael kembali memasang cincinnya. Ia tidak punya pilihan. Ia harus menjual inti energi Scrap-Hounds yang ia dapatkan ke Pasar Bawah Tanah di dalam game.
+Dunia Game [Aethelgard] – Distrik Gray-Market
+Berbeda dengan kota pusat yang megah dan penuh cahaya, Gray-Market adalah labirin pipa uap dan gang sempit yang gelap. Di sini, para pemain level rendah dan "pemulung" berkumpul. Robot-robot pemerintah tidak berpatroli di sini; distrik ini dibiarkan sebagai tempat pembuangan sosial.
+Kael berjalan dengan jubah lusuh menutupi Kinetic Breaker di tangannya. Drone MK-1 miliknya disembunyikan di dalam tas punggungnya agar tidak menarik perhatian pencuri.
+Ia berhenti di depan sebuah kios yang dijaga oleh seorang NPC tua dengan mata mekanis yang berkedip merah. Di papan namanya tertulis: "Silas – Jual Beli Rongsokan & Suku Cadang".
+"Apa yang kau bawa, Anak Muda?" suara Silas parau, seperti gesekan logam.
+Kael meletakkan tiga Inti Energi Scrap-Hounds yang masih berdenyut lemah di atas meja.
+Mata mekanis Silas membesar. "Kondisi inti ini... 100% utuh? Bagaimana mungkin? Biasanya inti dari anjing sampah selalu hancur saat mereka meledak."
+Kael terdiam. Ia menyadari bahwa skill [Divine Repair] miliknya secara tidak sengaja ikut memperbaiki inti energi saat ia menghantam anjing-anjing itu. "Itu bukan urusanmu. Berapa kau mau bayar?"
+Silas mengelus dagunya yang berjanggut kawat. "Biasanya aku beli 0.10 per biji. Tapi karena ini utuh... aku beri kau 0.60 Z-Points untuk ketiganya."
+"Satu poin," tawar Kael dingin. "Atau aku bawa ke kios sebelah."
+"Hei, tenanglah! Kios sebelah akan merampokmu di gang belakang!" Silas terkekeh. "Baiklah, 0.85 Z-Points. Itu harga tertinggi untuk pemulung sepertimu."
+[TRANSAKSI BERHASIL!]
+[SALDO ANDA: 1.01 Z-POINTS]
+Kael menghela napas lega. Ia segera melakukan Log-out instan.
+Dunia Nyata – 5 Menit Kemudian
+Di depan pintu gubuk Kael, sebuah drone pengantar barang milik Korporasi Logistik mendarat tanpa suara. Sebuah kotak kecil terbuka, berisi sepotong roti putih berbentuk balok sempurna: Nano-Loaf.
+Kael memakannya dengan rakus. Rasanya hambar, seperti mengunyah karet yang mengandung vitamin, tapi seketika rasa pusing di kepalanya mereda. Energinya kembali pulih.
+Saat ia sedang mengunyah, sebuah notifikasi merah muncul di layar monitor rumahnya. Bukan notifikasi poin, melainkan berita global:
+"Pimpinan Serikat Tri-Apex, Bram & Elena, mengumumkan penemuan wilayah baru 'The Golden Valley'. Saham korporasi mereka melonjak 20%."
+Di layar, Kael melihat wajah mereka. Bram tampak gagah dengan baju zirah emas, dan Elena berdiri di sampingnya, mengenakan mahkota kristal yang dulu Kael buatkan untuknya sebagai hadiah ulang tahun.
+DEG.
+Jantung Kael berdegup kencang. Sebuah kilasan memori (flashback) menghantamnya secara tiba-tiba:
+"Kael, kau terlalu terobsesi dengan detail teknis," suara Bram bergema di ingatan Kael. "Dunia ini butuh kecepatan, bukan kesempurnaan. Kau menahan kemajuan kita!"
+Lalu suara Elena: "Sayang, biarkan aku yang memegang kendali sistem pengawasan robot kita di dunia nyata hari ini. Kau istirahatlah..."
+Kael meremas sisa roti di tangannya hingga hancur. Ia baru sadar. Elena tidak hanya mengkhianatinya di dalam game; dia perlahan-lahan memindahkan hak kepemilikan robot-robot pribadinya di dunia nyata ke akun Bram selama berbulan-bulan sebelum malam pengusiran itu.
+"Kalian merencanakan ini sejak lama..." bisik Kael. Matanya berkilat penuh amarah.
+Ia berdiri dan kembali menuju kursi transmisi. Ia tidak akan lagi hanya mencari makan. Ia butuh sesuatu yang lebih besar.
+"Silas bilang dia butuh suku cadang langka," gumam Kael. "Dan satu-satunya tempat mendapatkan itu adalah di Zona Terlarang level 10."
+Kael level 2, masuk ke zona level 10. Bagi pemain biasa, itu adalah bunuh diri. Tapi bagi Kael, itu adalah satu-satunya cara untuk memperbaiki Drone MK-1 miliknya menjadi unit tempur yang sebenarnya.`
+    },
+    {
+            judul: "BAB 3: NEGOSIASI DI PASAR BAWAH TANAH", 
+            isi: `        
+Dunia Game [Aethelgard] – Perbatasan Zona Terlarang (Sector-X)
+Udara di Sektor-X terasa berat, dipenuhi kabut statis yang bisa mengacaukan sinyal navigasi. Di sini, robot-robot penjaga kuno dari era perang besar yang telah rusak—yang dikenal sebagai The Stalkers—berpatroli tanpa henti. Level rata-rata mereka adalah 10 ke atas.
+Kael, yang masih berada di Level 2, bersembunyi di balik reruntuhan pilar beton. Pakaian pemulanya yang compang-camping membuatnya hampir menyatu dengan debu.
+"Target: Logic Chip MK-3," bisik Kael secara mental kepada drone-nya. "Jika aku bisa mendapatkan satu saja, aku bisa meningkatkan kemampuan kendaliku atas mesin."
+Drone MK-1 Recon miliknya terbang rendah, menggunakan sensor yang sudah diperbaiki Kael untuk mendeteksi gelombang panas musuh.
+BEEP. BEEP.
+Di depan sana, sebuah unit Stalker-Scout setinggi dua meter sedang memutar kepalanya yang berbentuk piringan sensor. Di dadanya yang retak, terlihat pendar cahaya biru redup—lokasi di mana Logic Chip berada.
+"Hanya ada satu kesempatan," gumam Kael.
+Ia tidak bisa bertarung langsung. Satu tebasan dari pedang laser robot itu akan menghapus karakter Level 2-nya dalam sekejap. Ia harus menggunakan keahlian lamanya sebagai ksatria: Timing dan Eksploitasi Titik Lemah.
+Kael melemparkan sebuah batu logam ke arah berlawanan.
+CLANG!
+Robot Stalker itu berhenti, kepalanya berputar 180 derajat menuju sumber suara. Saat robot itu membelakanginya, Kael berlari tanpa suara. Ia memanjat punggung robot itu dengan kecepatan yang tidak masuk akal bagi pemain level rendah.
+[SKILL ACTIVATED: DIVINE REPAIR (FOCUS MODE)]
+Kael tidak menghancurkan robot itu. Sebaliknya, ia menempelkan tangannya yang terbungkus Kinetic Breaker ke panel sirkuit di tengkuk robot tersebut. Cahaya emas merambat masuk, bukan untuk memperbaiki kerusakan fisik, melainkan untuk memperbaiki jalur perintah yang korup.
+[OVERRIDE IN PROGRESS: 15%... 45%... 80%...]
+"Cepatlah..." Kael merasakan keringat dingin mengucur di dunia nyata. Sarafnya terasa seperti terbakar karena memaksakan skill pada unit level tinggi.
+[SYSTEM REPAIRED: COMMAND LINK ESTABLISHED]
+Mata merah robot itu tiba-tiba berubah menjadi putih bersih. Gerakannya yang kaku menjadi halus. Robot pembunuh level 12 itu kini berdiri diam, tunduk sepenuhnya pada perintah mental Kael.
+[UNIT DIKENDALIKAN: STALKER-SCOUT (LVL 12)]
+[DURASI KENDALI: 300 DETIK (Berdasarkan Mana)]
+Kael melompat turun, napasnya tersengal. "Bongkar dadamu. Berikan aku chip itu."
+Robot itu dengan patuh membuka panel dadanya sendiri, mencabut chip biru yang berkilau, dan menyerahkannya pada Kael.
+[ITEM OBTAINED: LOGIC CHIP MK-3 (RARE MATERIAL)]
+Kael tersenyum puas. Namun, kegembiraannya terhenti saat sebuah notifikasi sistem berbunyi nyaring di telinganya.
+[WARNING: ILLEGAL UNIT MANIPULATION DETECTED BY NEXUS CORP MONITORING]
+[LOCATION: SECTOR-X, COORDINATE 44.12]
+"Sial! Mereka melacak anomali ini!"
+Di kejauhan, Kael melihat sebuah unit Interceptor milik Korporasi Nexus—robot tempur udara yang jauh lebih canggih—sedang meluncur menuju posisinya. Jika ia tertangkap sekarang, identitas barunya akan ketahuan sebelum ia sempat membangun kekuatan.
+Dunia Nyata – Flashback Fragment (15%)
+Saat ketakutan melanda, sebuah potongan memori muncul kembali di benak Kael. Ia melihat dirinya di sebuah kantor mewah, sedang berdebat dengan Bram.
+"Kael, sistem keamanan Nexus yang kau buat terlalu sempurna! Kita tidak bisa menyelipkan 'pintu belakang' untuk mengambil keuntungan pribadi jika kau terus mengunci kodenya!" teriak Bram.
+Kael menjawab dengan tenang: "Keamanan adalah janji kita pada pengguna, Bram. Aku tidak akan merusaknya demi Z-Points tambahan."
+Lalu, ia melihat Elena berdiri di ambang pintu, memegang secangkir kopi dengan tatapan yang sangat dingin... tatapan yang sama dengan robot Interceptor yang kini memburunya.
+"Jadi itu sebabnya kalian menyingkirkanku," bisik Kael dengan mata berkilat marah. "Karena aku tidak mau menjadi pencuri seperti kalian."
+Kembali ke game, Kael memerintahkan robot Stalker-nya untuk berdiri di posisi menyerang. "Tahan mereka. Berikan aku waktu untuk Log-out!"
+Saat robot Interceptor Nexus melepaskan tembakan laser, Kael menghilang dalam pendar cahaya biru, meninggalkan robot yang baru saja ia perbaiki meledak sebagai pengalih perhatian.
+Dunia Nyata – Gubuk Kael
+Kael mencabut cincinnya dan jatuh tersungkur ke lantai kayu. Dadanya sesak. Ia berhasil membawa pulang Logic Chip MK-3. Dengan chip ini, ia bisa meng-upgrade drone-nya menjadi asisten yang mampu meretas jaringan robot di dunia nyata secara terbatas.
+"Kalian ingin pintu belakang, kan?" Kael tertawa kecil di tengah kegelapan rumahnya. "Aku akan membangun pintu belakang yang akan meruntuhkan seluruh gedung pencakar langit kalian."`
+    },
+    {
+     judul: "BAB 5: KELAHIRAN SANG ARSITEK SENYAP", 
+        isi: `
+Dunia Nyata – Tengah Malam
+Kael duduk di meja kayu tuanya, diterangi cahaya remang dari layar monitor yang berkedip. Di depannya tergeletak Logic Chip MK-3 yang ia selundupkan dari zona kematian. Chip biru itu berpendar, memantulkan bayangan di mata Kael yang lelah namun tajam.
+"Satu langkah lagi," bisiknya.
+Ia menyentuh chip itu. Di dunia nyata, skill [Repair] tidak aktif secara visual, namun pengetahuan teknisnya sebagai mantan pengembang sistem tetap ada. Ia memodifikasi cincin teleportasinya, menyuntikkan kode enkripsi baru yang ia temukan di sela-sela data chip tersebut.
+[SYSTEM ALERT: ANONYMOUS PROTOCOL ACTIVATED]
+[IDENTITY MASKING: 100%]
+Kael tidak akan lagi muncul sebagai "Kael" yang hancur. Ia butuh nama baru. Nama yang akan membuat musuh-musuhnya gemetar sebelum mereka sempat melihat wajahnya.
+Dunia Game [Aethelgard] – Bengkel Rahasia Silas
+Kael kembali masuk ke Gray-Market. Kali ini, ia mengenakan jubah hitam legam dengan penutup wajah mekanis yang ia rakit dari barang rongsokan. Di sampingnya, drone MK-1 miliknya telah berubah bentuk. Berkat Logic Chip MK-3, drone itu kini memiliki empat kaki laba-laba kecil dan sensor pemindai tingkat lanjut.
+[UNIT EVOLVED: VOID-SPIDER DRONE]
+[STATUS: STEALTH MODE AVAILABLE]
+"Kau kembali lagi, Nak? Dan... apa itu?" Silas, sang tengkulak, menyipitkan mata mekanisnya menatap drone Kael. "Itu bukan teknologi standar korporasi."
+"Sembunyikan aku," kata Kael dengan suara yang diubah oleh distorsi alat di lehernya. "Aku butuh tempat untuk merakit sesuatu yang besar."
+Silas terkekeh, namun ia membukakan pintu rahasia di balik rak suku cadangnya. "Selama kau punya Z-Points, bengkel ini milikmu."
+Di dalam kegelapan bengkel itu, Kael mulai bekerja. Ia mengumpulkan serpihan pedang patah, kabel saraf robot korporasi yang hangus, dan sirkuit pelindung pemerintah yang ia curi dari tempat sampah.
+[SKILL ACTIVATED: DIVINE REPAIR (MULTI-LINK)]
+Cahaya emas memenuhi ruangan sempit itu. Kael tidak hanya memperbaiki satu benda, ia menyatukan belasan rongsokan menjadi satu kesatuan. Peluh membanjiri tubuh fisiknya di dunia nyata. Sarafnya berteriak kesakitan saat ia memaksakan koneksi mental untuk menyeimbangkan semua komponen ilegal tersebut.
+[REPAIR SUCCESSFUL!]
+[NEW ITEM CREATED: THE ARCHITECT’S GAUNTLET (RANK: RARE)]
+[SPECIAL ABILITY: 'COMMANDER'S TOUCH' – DAPAT MEMPERBAIKI DAN MENGENDALIKAN HINGGA 3 UNIT MESIN SEKALIGUS]
+Kael mengepalkan tangannya. Sarung tangan hitam itu kini menutupi seluruh lengan kanannya, dengan kabel-kabel bercahaya biru yang terhubung langsung ke saraf pusatnya di dalam game.
+Dunia Nyata – Flashback Fragment (25%)
+Saat sinkronisasi selesai, sebuah memori yang lebih tajam muncul.
+Kael berdiri di depan Dewan Direksi Korporasi Nexus. Di sampingnya, Bram memberikan presentasi tentang 'Robot Pemusnah' yang rencananya akan diproduksi massal.
+"Ini ilegal!" teriak Kael. "Robot kita dirancang untuk membangun dan melayani, bukan untuk menjadi tentara pribadi!"
+Elena melangkah maju, memegang tangan Kael, tapi matanya dingin. "Kael, jangan terlalu emosional. Kita butuh kontrak ini agar bisa tinggal di Sektor Elite selamanya. Kenapa kau harus selalu merusak segalanya dengan idealismu?"
+Malam itu, Kael menemukan Elena di ruang server... sedang menghapus tanda tangan digital Kael dari protokol keamanan inti.
+Dunia Game – Masa Kini
+Kael membuka matanya di dalam Aethelgard. Amarah itu kini menjadi ketenangan yang mematikan.
+"Silas," panggil Kael.
+"Ya, Tuan... Arsitek?" Silas menyebut nama itu secara spontan karena melihat cara Kael memanipulasi data di depannya.
+"Beritahu semua pemulung di Gray-Market. Jika mereka punya barang rongsokan yang tidak bisa diperbaiki, bawa padaku. Aku akan membayarnya dengan setengah harga pasar."
+Silas tertegun. "Kau ingin membeli sampah? Untuk apa?"
+Kael menatap ke arah Menara Tri-Apex yang menjulang di kejauhan. "Karena sebentar lagi, sampah-sampah ini yang akan merangkak naik dan menyeret mereka jatuh ke lumpur."
+[NOTIFIKASI SISTEM: SERIKAT 'UMBRA' TELAH DIBENTUK (IDENTITAS PEMIMPIN: TERSEMBUNYI)]
+Kael kini bukan lagi ksatria pedang yang dikhianati. Ia adalah The Architect, pemimpin dari Serikat Senyap yang bergerak di bawah bayang-bayang Aethelgard. Namanya belum dikenal, tapi dalam beberapa minggu ke depan, setiap kali sebuah mesin korporasi mogok atau berbalik menyerang tuannya, mereka akan tahu bahwa sang arsitek telah kembali.`
+    },
+    {
+judul: "BAB 6: REKRUTAN PERTAMA DARI KEGELAPAN", 
+            isi: `Dunia Nyata – Sektor Pinggiran
+Kael terbangun dengan napas berat. Tubuhnya di dunia nyata terasa seperti dihantam beban berton-ton. Efek sinkronisasi saraf tingkat tinggi untuk membangun Architect’s Gauntlet telah menguras cadangan glukosa dalam darahnya. Ia segera menelan sisa Nano-Loaf kering dan meminum air keran yang telah ia filter sendiri.
+"Aku butuh sekutu," bisiknya. "Aku tidak bisa memantau pergerakan korporasi dan mengumpulkan rongsokan sendirian."
+Ia kembali ke Aethelgard, namun kali ini ia tidak pergi ke zona sampah. Ia menuju ke Penjara Bawah Tanah Gray-Market—tempat di mana para pemain yang gagal membayar hutang Z-Points atau dikhianati serikat besar dibuang untuk bekerja paksa sebagai penambang data.
+Dunia Game [Aethelgard] – Penjara Tambang Sektor-7
+Kael berjalan menembus uap panas pipa pembuangan. Jubah hitamnya menyapu lantai logam yang berkarat. Di sampingnya, Void-Spider Drone merangkak di dinding, memindai setiap ID pemain yang lewat.
+BEEP. TARGET TERDETEKSI.
+Di sudut tambang yang gelap, seorang pemain bertubuh besar sedang memukulkan palu berkarat ke bongkahan kristal energi. Namanya adalah Tark. Di kepalanya tertulis status: [DEBTOR - LEVEL 5 (DOWNGRADED)].
+"Tark," panggil Kael dengan suara distorsi mekanik.
+Pria besar itu berhenti memalu. Ia menatap Kael dengan mata penuh kebencian. "Siapa kau? Utusan Tri-Apex lagi? Pergi! Aku sudah memberikan semua itemku pada mereka!"
+Kael melangkah mendekat. Ia melihat tangan Tark yang gemetar—saraf digitalnya rusak karena dipaksa bekerja tanpa henti. "Aku bukan utusan mereka. Aku adalah orang yang melihatmu dikhianati oleh Bram di Hutan Emerald dua bulan lalu."
+Tark tertegun. Palunya terjatuh. "Bagaimana kau tahu? Mereka bilang aku mati karena kesalahanku sendiri..."
+"Bram sengaja mematikan fungsi tank milikmu agar ia bisa mengambil seluruh drop dari bos monster," kata Kael dingin. "Dan sekarang kau di sini, membusuk sementara mereka berpesta di Sektor Elite."
+"Apa maumu?" geram Tark.
+Kael mengulurkan tangannya yang terbungkus Architect’s Gauntlet. Cahaya emas mulai berpendar dari sarung tangan itu. "Aku bisa memperbaiki sistem sarafmu yang rusak. Aku bisa memberimu kekuatan yang lebih besar dari yang pernah kau miliki. Tapi sebagai gantinya, kau adalah tameng bagi Serikat Umbra."
+Tark tertawa getir. "Memperbaiki saraf? Tidak ada skill seperti itu di Aethelgard! Kau hanya penipu!"
+Tanpa bicara, Kael menyentuh lengan Tark. Cahaya emas merambat, masuk ke dalam retakan kode karakter Tark. Secara ajaib, warna kulit digital Tark yang pucat kembali segar. Luka-luka permanen di punggungnya menghilang.
+[SKILL ACTIVATED: DIVINE REPAIR (SINEW MODIFICATION)]
+[TARGET: TARK - SYSTEM RESTORED]
+[NEW STATUS: 'REINFORCED TANK' - DEFENSE +50%]
+Tark ternganga. Ia merasakan kekuatan yang belum pernah ia rasakan sebelumnya. Ia mengepalkan tangannya, dan udara di sekitarnya seolah bergetar karena kepadatan pertahanannya yang baru.
+"Siapa... siapa kau sebenarnya?" tanya Tark dengan nada gemetar, kali ini penuh hormat.
+"Namaku tidak penting," jawab Kael sembari membelakangi Tark. "Panggil aku The Architect. Tugas pertamamu: Pergilah ke gudang rongsokan di pinggiran Sektor-7. Ada unit Robot Pemuat korporasi yang rusak di sana. Lindungi aku saat aku memperbaikinya."
+Dunia Nyata – Flashback Fragment (30%)
+Saat Kael keluar dari area tambang bersama Tark, sebuah memori kembali muncul.
+Kael sedang duduk di bengkel lamanya di Sektor Elite. Tark—yang saat itu masih anggota elit Tri-Apex—datang membawa perisainya yang retak.
+"Kael, tolong perbaiki ini. Bram bilang perisai ini sudah sampah dan harus dibuang, tapi ini peninggalan akun lamaku," kata Tark.
+Kael tersenyum dan mulai mengelas perisai itu secara manual. "Bram salah, Tark. Tidak ada yang benar-benar sampah jika kau tahu cara menyatukannya kembali."
+Di pintu, Elena berdiri memperhatikan mereka dengan ekspresi tidak suka. "Kael, berhentilah membuang waktu untuk barang rongsokan. Kita punya kontrak baru dengan Nexus untuk senjata penghancur..."
+Dunia Game – Masa Kini
+Kael mengepalkan tangannya di balik jubah. Ia sadar, ia tidak hanya merekrut seorang pengikut. Ia sedang mengumpulkan orang-orang yang "dibuang" oleh keserakahan Bram dan Elena.
+"Tark," ucap Kael sembari berjalan menuju gerbang keluar.
+"Ya, Boss?"
+"Jangan pernah panggil aku dengan nama asliku, bahkan jika kau mengingatnya suatu saat nanti. Di dunia ini, Kael sudah mati. Yang tersisa hanyalah Umbra."
+"Dimengerti, Architect."
+Kael melihat notifikasi di layar sistemnya. Serikat Umbra kini memiliki dua anggota. Di sudut gelap Gray-Market, sebuah legenda mulai tumbuh. Legenda tentang seorang pria yang bisa menghidupkan kembali apa yang telah mati.`        
+    },
+    {
+        judul: "BAB 7: PENJARAHAN DI JALUR LOGISTIK", 
+        isi: `Dunia Nyata – Sektor Pinggiran
+Kael terbangun dengan lambung yang perih. Air mineral filter terakhirnya sudah habis. Ia menatap layar monitor; harga Nano-Loaf Premium (yang tidak membuat mual dan memberi energi lebih lama) adalah 5.00 Z-Points. Saldo Kael? Hanya sisa 0.01.
+"Jika aku tidak mendapatkan poin besar malam ini, sarafku akan kolaps sebelum aku bisa membalas dendam," gumamnya sembari memasang kembali cincinnya.
+Dunia Game [Aethelgard] – Jalur Perdagangan Sektor-4
+Kael (The Architect) berdiri di atas tebing batu yang menghadap ke jalan setapak digital yang bercahaya. Di bawahnya, sebuah konvoi Korporasi Nexus sedang bergerak. Konvoi itu terdiri dari tiga robot pengangkut raksasa yang membawa pasokan logistik dunia nyata: bahan makanan sintetis tingkat tinggi dan cairan bio-fuel.
+Konvoi itu dikawal oleh lima Drone Sentinel Korporasi level 15.
+"Ingat rencana kita, Tark," bisik Kael melalui saluran suara terenkripsi.
+"Siap, Boss. Tapi... apa kau yakin bisa mengambil alih mereka? Level mereka jauh di atas kita," suara Tark terdengar ragu di balik perisai besarnya yang sudah diperkuat.
+"Mereka dibuat dengan kode yang pernah aku tulis, Tark. Aku tahu di mana letak sambungan sarafnya."
+[ACTION: AMBUSH START]
+Tark melompat dari tebing, menghantamkan perisainya ke tanah. [SKILL: EARTH SHAKE]. Getaran itu membuat konvoi berhenti mendadak. Drone Sentinel segera mengunci target pada Tark.
+PEW! PEW! PEW!
+Tembakan laser menghujani perisai Tark. Berkat [Divine Repair: Sinew Modification] dari Kael, pertahanan Tark tidak goyah sedikit pun. Teks damage muncul: [1, 1, 2, 1].
+"Sekarang, Boss!" teriak Tark.
+Kael meluncur turun menggunakan kabel dari Void-Spider Drone miliknya. Ia mendarat tepat di atas robot pengangkut utama. Ia menempelkan Architect’s Gauntlet ke panel pusat robot tersebut.
+[SKILL ACTIVATED: DIVINE REPAIR (SYSTEM OVERRIDE)]
+[TARGET: NEXUS CARGO UNIT-01]
+Cahaya emas merambat cepat, bukan untuk menghancurkan, tapi "memperbaiki" protokol keamanan yang sengaja Kael buat cacat di masa lalu.
+[OVERRIDE SUCCESSFUL!]
+[COMMANDER MODE: ON]
+Tiba-tiba, robot pengangkut raksasa itu memutar meriam angkutnya dan menembakkan jaring energi ke arah Drone Sentinel milik korporasinya sendiri. Dua drone jatuh tersungkur dan meledak.
+[EXP RECEIVED: +500]
+[LEVEL UP: 4 -> 6]
+"Tark, ambil peti logistik kode 0-Alpha! Itu berisi poin yang bisa dicairkan langsung!" perintah Kael.
+Tark dengan cekatan memanggul peti logam besar itu. Namun, alarm zona berbunyi nyaring. [WARNING: CORPORATE PROPERTY THEFT IN PROGRESS].
+Dunia Nyata – Flashback Fragment (40%)
+Sesaat sebelum mereka melarikan diri, Kael melihat logo Korporasi Nexus di peti itu dan memorinya terpicu.
+Kael sedang berada di gudang pusat Nexus bersama Elena. Ia menunjukkan prototipe sistem logistik otomatis.
+"Dengan sistem ini, tidak akan ada manusia yang kelaparan, Elena. Distribusi makanan akan merata secara otomatis," kata Kael bangga.
+Elena hanya menatap layar dengan datar. "Tapi Kael, jika semua orang punya makanan, siapa yang akan bekerja keras di dalam game untuk kita? Kelaparan adalah motivasi terbaik untuk menciptakan budak poin."
+Kael tertegun melihat sisi gelap kekasihnya itu untuk pertama kalinya.
+Dunia Game – Masa Kini
+"Licik..." geram Kael.
+Ia memerintahkan robot pengangkut yang ia kendalikan untuk meledakkan diri sebagai penghalang bagi pengejar. Ledakan itu menciptakan tabir asap digital yang pekat.
+[LOGOUT SUCCESSFUL]
+Dunia Nyata – Gubuk Kael
+Kael membuka matanya. Tak lama kemudian, sebuah drone kargo pemerintah (yang dipicu oleh sistem otomatis pasar gelap Aethelgard) mendarat di depan pintunya. Di dalamnya terdapat paket Nano-Loaf Premium dan sepaket suplemen saraf.
+[SALDO TERISI: 50.00 Z-POINTS (HASIL PENJUALAN LOGISTIK)]
+Kael memakan suplemen itu. Rasa hangat mengalir ke kepalanya, menghilangkan rasa sakit yang selama ini menghantui. Ia merasa hidup kembali.
+Namun, di layar monitornya, muncul notifikasi mendesak dari forum bawah tanah Aethelgard:
+"Bram & Elena menawarkan hadiah 10.000 Z-Points bagi siapa saja yang bisa memberikan informasi tentang pemain misterius yang meretas konvoi Nexus di Sektor-4."
+Kael tersenyum dingin di balik kegelapan rumahnya. "Sepuluh ribu? Nilai kepalaku bahkan lebih murah dari harga satu modul robot mereka."
+Ia menoleh ke arah robot domestik tuanya. Sudah saatnya ia memperbaiki robot itu menjadi "Operator Nyata" yang bisa menjaga rumahnya saat ia sedang deep-dive di game.`
+    },
+    {
+        judul: "BAB 8: PERANGKAP UNTUK SANG PEMBURU", 
+        isi:`Dunia Nyata – Sektor Pinggiran
+Kael terbangun dengan perasaan waswas. Sensor keamanan sederhana yang ia rakit di depan pintu gubuknya bergetar pelan. Di layar monitor tua, terlihat sebuah drone pengintai Korporasi Nexus tipe Ghost-Eye melintas rendah di atas atapnya.
+"Mereka mulai melacak area transmisi sarafku," gumam Kael.
+Bram dan Elena tidak bodoh. Pencurian logistik di Sektor-4 terlalu bersih untuk dilakukan oleh pemulung biasa. Mereka tahu "gaya" peretasan ini. Kael harus segera membuat umpan di dalam game agar perhatian mereka teralih dari lokasi fisiknya di dunia nyata.
+Dunia Game [Aethelgard] – Reruntuhan Pabrik Bio-Fuel (Sektor-9)
+Kael (The Architect) berdiri di tengah kepulan uap kimia digital. Di sampingnya, Tark sedang mengasah perisai barunya yang kini memancarkan aura hitam kemerahan.
+"Boss, sensor sensor pasifku menangkap pergerakan cepat. Level mereka tinggi... sekitar level 25," bisik Tark melalui koneksi saraf.
+"Itu adalah The Hounds," jawab Kael dingin. "Pasukan bayaran khusus milik Elena. Mereka tidak memburu monster, mereka memburu pemain untuk menghapus akun mereka secara permanen."
+Kael menempelkan Architect’s Gauntlet-nya ke lantai besi pabrik. Cahaya emas merambat ke seluruh jaringan kabel di bawah kaki mereka.
+[SKILL ACTIVATED: DIVINE REPAIR (TRAP FABRICATION)]
+[OBJECT: ANCIENT PRESSURE VALVES & STEAM PIPES]
+[STATUS: OVERLOADED & READY]
+"Tark, berdirilah di tengah ruangan. Jadilah umpan. Jangan gunakan perisaimu sampai aku memberi aba-aba."
+Tiba-tiba, tiga bayangan meluncur dari langit-langit. Mereka mengenakan jubah kamuflase yang bisa membiaskan cahaya. [IDENTITY: NEXUS ASSASSIN - LEVEL 26].
+"Ketemu kau, Tikus Gray-Market!" teriak salah satu pemburu sembari menghujamkan belati listrik ke arah Tark.
+CLANG!
+Tark tidak menghindar, namun di saat terakhir, Kael mengaktifkan perintah mentalnya.
+[COMMAND: EXECUTE 'STEAM BURST']
+Pipa-pipa di sekeliling para pemburu meledak, bukan mengeluarkan uap biasa, melainkan uap panas yang telah "diperbaiki" molekulnya oleh Kael menjadi Cairan Perekat Bio-Fuel.
+Para pemburu itu terjebak. Jubah kamuflase mereka malfungsi, memercikkan arus pendek.
+"Sekarang, Tark! Shield Bash!"
+Tark menerjang dengan kekuatan penuh. Teks damage muncul: ****. Ketiga pemburu itu terpental menghantam dinding.
+Kael melangkah keluar dari bayang-bayang. Ia tidak membunuh mereka. Ia justru menempelkan tangannya ke helm salah satu pemburu yang pingsan.
+[SKILL ACTIVATED: DIVINE REPAIR (DATA EXTRACTION)]
+Dunia Nyata – Flashback Fragment (50%)
+Sebuah memori kunci terbuka saat Kael meretas memori sang pemburu.
+Kael sedang berada di laboratorium rahasia Tri-Apex. Ia menemukan Elena sedang memasukkan data 'Neural-Lock' ke dalam update sistem terbaru.
+"Elena, apa ini? Jika Neural-Lock ini diaktifkan, pemain yang mati di game bisa mengalami stroke di dunia nyata!" bentak Kael.
+Elena hanya memutar kursinya, menatap Kael dengan mata yang asing. "Bram benar, Kael. Kau terlalu lemah untuk memimpin revolusi ini. Jika manusia tidak takut mati di sini, mereka tidak akan pernah tunduk pada korporasi kita."
+Di belakang Elena, Bram berdiri memegang sebuah chip hitam—chip yang sama dengan yang digunakan untuk menghancurkan cincin data Kael.
+Dunia Game – Masa Kini
+Kael menarik tangannya kembali. Matanya berkilat penuh amarah. "Jadi mereka sudah mulai menggunakan Neural-Lock pada pemain biasa..."
+"Boss? Apa yang kau lihat?" tanya Tark khawatir.
+"Mereka berencana mengubah Aethelgard menjadi penjara saraf permanen bagi seluruh manusia," jawab Kael. "Tark, kita tidak bisa hanya bersembunyi. Kita butuh markas yang tidak bisa ditembus oleh siapa pun."
+Kael mengambil Logic Chip dari salah satu perlengkapan pemburu itu. Dengan chip ini, ia bisa memperbaiki robot domestik lamanya di dunia nyata menjadi Sistem Pertahanan Otomatis.
+[NOTIFIKASI: LEVEL UP 6 -> 8]
+[Z-POINTS STOLEN FROM ASSASSINS: 250.00]
+"Kirim pesan ke forum bawah tanah," perintah Kael pada drone-nya. "Gunakan nama The Architect. Katakan bahwa Serikat Umbra membuka perlindungan bagi siapa pun yang menjadi korban Neural-Lock Tri-Apex."
+Kael tahu ini adalah deklarasi perang terbuka. Bram dan Elena akan mengirimkan pasukan yang lebih besar, tapi Kael tidak lagi takut. Ia baru saja menemukan cara untuk membalikkan Neural-Lock menjadi senjata bagi dirinya sendiri.`
+    },
+    {
+         judul: "BAB 9: PENCURIAN DATA PENAWAR", 
+        isi:`Dunia Nyata – Sektor Pinggiran (Gubuk Kael)
+Kael terbangun dengan rasa kebas di ujung jari-jarinya. Itu adalah tanda awal dari serangan Neural-Lock yang mulai menyebar di jaringan server global. Di luar, langit tampak mendung kelabu, dan beberapa robot pemerintah terlihat berhenti bergerak di tengah jalan, mengalami stuttering akibat sinkronisasi data yang tidak stabil dari pusat.
+"Mereka sudah memulainya," bisik Kael. "Bram dan Elena benar-benar gila. Mereka mempertaruhkan nyawa jutaan orang demi kontrol total."
+Kael menelan suplemen saraf terakhirnya. Ia harus mendapatkan kode penawar (Antidote) sebelum sistem penguncian itu menjadi permanen. Ia kembali melakukan deep-dive.
+Dunia Game [Aethelgard] – Laboratorium Riset Nexus (Sektor-1)
+Berbeda dengan zona rongsokan, Sektor-1 adalah puncak kemewahan digital. Bangunan-bangunannya terbuat dari kaca kristal dan logam kromium yang memantulkan cahaya pelangi. Namun di balik keindahan itu, terdapat fasilitas riset rahasia yang dijaga oleh Guardian-Tech Level 35.
+Kael (The Architect) dan Tark bersembunyi di dalam saluran pembuangan pendingin.
+"Boss, sensor laser di depan sangat rapat. Jika kita menyentuh satu saja, seluruh pasukan korporasi akan mengepung kita dalam tiga detik," bisik Tark, perisainya kini dilapisi lapisan anti-radar hasil perbaikan Kael.
+"Aku tidak akan menyentuhnya, Tark. Aku akan 'memperbaikinya' hingga mereka menganggap kita adalah bagian dari sistem," jawab Kael.
+Kael melepaskan Void-Spider Drone miliknya. Drone itu merangkak di langit-langit, mendekati panel kontrol laser. Kael mengaktifkan Architect’s Gauntlet.
+[SKILL ACTIVATED: DIVINE REPAIR (SYSTEM SYNC)]
+Cahaya emas mengalir melalui drone ke kabel laser. Di mata Kael, aliran kode laser yang tadinya berwarna merah (bahaya) perlahan berubah menjadi hijau (aman).
+"Jalan sekarang. Kita punya waktu 60 detik sebelum sistem melakukan refresh otomatis."
+Mereka menyelinap masuk ke ruang penyimpanan data utama. Di tengah ruangan, sebuah tabung kaca berisi chip bercahaya ungu gelap melayang—Neural-Lock Master Core.
+[WARNING: HIGH-LEVEL ENCRYPTION DETECTED]
+Kael menempelkan tangannya ke tabung kaca. Di saat yang sama, sebuah suara yang sangat ia kenal bergema di ruangan itu melalui pengeras suara sistem.
+"Aku tahu itu kau, Kael. Gaya peretasanmu... terlalu puitis untuk orang lain."
+Itu suara Elena.
+Di layar besar di atas mereka, wajah Elena muncul. Ia tidak tampak marah, melainkan tersenyum sinis. "Kau pikir kau bisa mencuri penawarnya? Penawar itu tidak ada, Kael. Neural-Lock adalah evolusi. Manusia tidak butuh kebebasan, mereka butuh keteraturan yang kami berikan."
+"Evolusi atau perbudakan, Elena?" balas Kael dingin sembari terus membedah enkripsi chip tersebut.
+"Sebut saja sesukamu. Bram! Habisi mereka."
+Tiba-tiba, pintu baja di depan mereka hancur. Sesosok ksatria berbaju zirah emas raksasa masuk—itu adalah Avatar Bram (Level 40).
+Dunia Nyata – Flashback Fragment (65%)
+Hantaman gada Bram di dalam game memicu memori Kael di dunia nyata.
+Kael sedang duduk di kantornya, memandangi foto mereka bertiga saat pertama kali mendirikan Tri-Apex.
+"Kita akan mengubah dunia, kan?" tanya Kael pada Bram.
+Bram menepuk bahu Kael, tapi matanya tertuju pada grafik keuntungan di layar. "Tentu, Kael. Kita akan mengubah dunia menjadi milik kita. Kau urus kodenya, aku urus 'kekuasaannya'. Dan Elena... dia yang akan memastikan tidak ada yang berani melawan kita."
+Kael baru menyadari bahwa sejak awal, ia adalah satu-satunya orang yang bekerja dengan hati, sementara mereka berdua bekerja dengan ambisi.
+Dunia Game – Masa Kini
+"Tark! Tahan dia!" teriak Kael.
+Tark menerjang Bram. Benturan perisai dan gada menciptakan gelombang kejut yang meretakkan lantai laboratorium.
+[DAMAGE TAKEN BY TARK: -250 HP (CRITICAL)]
+[TEXT DAMAGE: 250 (RED)]
+"Aku tidak bisa menahannya lama, Boss! Levelnya terlalu jauh!" Tark berteriak, lututnya mulai gemetar menahan beban gada Bram.
+Kael tidak membuang waktu. Ia memaksakan Divine Repair pada chip ungu tersebut. Ia tidak mencoba mengambilnya, melainkan menghancurkan dan menyusun ulang kodenya secara instan.
+[SKILL OVERLOAD: DIVINE REPAIR (DECONSTRUCTION)]
+[PROGRESS: 90%... 100%!]
+[DATA EXTRACTED: NEURAL-LOCK ANTIDOTE (FRAGMENT)]
+"Ayo pergi!" Kael menarik Tark, mengaktifkan bom asap rongsokan yang ia rakit sebelumnya.
+Bram mengaum murka di tengah asap. "Kau tidak akan bisa lari, Kael! Aku tahu di mana gubuk kumuhmu berada di dunia nyata! Robot-robot pemerintah akan segera menjemputmu!"
+Dunia Nyata – Gubuk Kael
+Kael mencabut cincinnya dengan kasar. Darah merembes dari hidungnya akibat overload mental. Ia segera menoleh ke arah layar monitor rumahnya. Di luar, suara sirine robot pemerintah mulai terdengar mendekat.
+"Mereka sudah tahu..."
+Kael menatap robot domestik lamanya yang sudah ia perbaiki. "Unit-01, aktifkan protokol 'Umbra Shield'. Jangan biarkan siapa pun masuk selama aku mengunggah penawar ini ke forum publik."
+Robot pelayan tua itu berdiri tegak, tangannya yang sudah dimodifikasi dengan alat berat kini bersiap di depan pintu. Kael mulai mengetik dengan cepat, menyebarkan fragmen penawar ke seluruh penjuru Aethelgard.
+Ini bukan lagi soal game. Ini adalah perang untuk menyelamatkan kesadaran umat manusia.`
+    },
+    {
+         judul: "BAB 10: PERTAHANAN TERAKHIR DI PINGGIRAN KOTA", 
+        isi:`Dunia Nyata – Sektor Pinggiran (Gubuk Kael)
+Suara sirine robot Patroli Pemerintah memecah keheningan malam yang biasanya tenang. Cahaya merah dan biru menyambar dinding kayu gubuk Kael yang rapuh. Melalui celah jendela, Kael melihat dua unit Laba-laba Pengawas raksasa sedang memanjat pagar rumahnya.
+"Peringatan! Warga Sektor-09, Akun ID-Kael terdeteksi melakukan sabotase data tingkat tinggi. Menyerahlah secara sukarela untuk rekalibrasi saraf!" suara mekanis pemerintah menggema.
+Kael tidak bergerak dari kursi transmisinya. Jari-jarinya menari di atas keyboard virtual, memantau bar progres unggahan di layar monitor.
+[PROSES UNGGAH PENAWAR: 65%... 70%...]
+"Unit-01, tahan mereka! Jangan biarkan sensor laser mereka menyentuh kabel transmisi!" perintah Kael pada robot domestik tuanya.
+Robot pelayan tua itu, yang kini memiliki otot sintetis hasil Divine Repair Kael, berdiri di ambang pintu. Tangannya berubah menjadi perisai logam berat yang ia ambil dari rongsokan industri. Saat robot pemerintah mencoba mendobrak, Unit-01 menghantam mereka kembali dengan kekuatan yang tidak masuk akal untuk robot domestik.
+Dunia Game [Aethelgard] – Jantung Sektor-1
+Di dalam simulasi, Kael (The Architect) berdiri di depan menara data yang sedang membara. Bram dan pasukannya dari Serikat Tri-Apex mengepungnya.
+"Kau tidak bisa menang, Kael!" teriak Bram sembari mengangkat gada emasnya yang berpendar. "Unggahanmu akan kami putus sebelum mencapai forum publik! Korporasi Nexus memiliki kendali atas gateway utama!"
+Elena berdiri di belakang Bram, tangannya merapal mantra pengunci ruang. [SKILL: DIMENSIONAL LOCK]. Area di sekitar Kael membeku, mencegahnya untuk Log-out.
+"Kalian selalu meremehkan apa yang kalian sebut 'sampah', Bram," balas Kael dengan suara tenang namun mematikan.
+Kael menghantamkan Architect’s Gauntlet-nya ke tanah digital. Bukan untuk menyerang Bram, melainkan untuk memperbaiki seluruh jalur data sampah yang selama ini diabaikan oleh korporasi.
+[SKILL OVERLOAD: DIVINE REPAIR (NETWORK RECONSTRUCTION)]
+Tiba-tiba, jutaan partikel debu digital di Sektor-1 berkumpul, membentuk jalur transmisi baru yang tidak terdeteksi oleh gateway resmi korporasi. Kael menggunakan "jalur tikus" dari data-data yang telah dihapus untuk mempercepat unggahannya.
+[PROSES UNGGAH: 85%... 95%...]
+Dunia Nyata – Flashback Fragment (80%)
+Hantaman keras robot pemerintah di pintu rumah Kael memicu potongan memori terakhir.
+Kael sedang duduk di ruang kontrol pusat Tri-Apex sendirian di malam hari. Ia sedang menanamkan sebuah kode 'Restorasi' ke dalam inti sistem Aethelgard.
+"Jika suatu saat nanti kekuasaan ini membutakan kalian," bisik Kael pada layar, "aku akan meninggalkan cara untuk mengembalikan segalanya seperti semula."
+Ia tidak tahu bahwa saat itu, Elena sedang mengintip dari balik pintu, merekam setiap gerakannya dengan senyum tipis yang penuh rencana.
+Dunia Game – Masa Kini
+"Hentikan dia!" teriak Elena histeris saat menyadari apa yang Kael lakukan.
+Bram menerjang dengan gada emasnya. Namun, Tark melompat di depan Kael, menahan hantaman itu dengan seluruh sisa HP-nya.
+[TARK STATUS: 1 HP (SURVIVAL INSTINCT ACTIVATED)]
+"Lakukan... sekarang... Boss!" teriak Tark.
+Kael menutup matanya. Ia mengirimkan perintah terakhir melalui Link Master.
+[UNGGAH SELESAI: PENAWAR NEURAL-LOCK DISEBARKAN KE SELURUH DUNIA!]
+Seketika, jutaan pemain di seluruh dunia yang tadinya mengalami kejang saraf akibat Neural-Lock mulai pulih. Sistem penguncian korporasi runtuh seperti kartu remi. Cahaya ungu gelap yang menyelimuti Aethelgard digantikan oleh pendar cahaya emas dari kode restorasi Kael.
+Dunia Nyata – Akhir Musim 1
+Pintu gubuk Kael hancur. Robot pemerintah merangsek masuk, menodongkan sensor penahan ke arah Kael. Namun, tiba-tiba robot-robot itu berhenti. Lampu sensor mereka berubah dari merah menjadi hijau.
+[NOTIFIKASI: OTORITAS PEMERINTAH DIAMBIL ALIH OLEH PROTOKOL PEMULIHAN PUBLIK]
+Kael mencabut cincinnya. Ia bangkit dengan tubuh yang sangat lemah, namun matanya memancarkan kemenangan. Di layar monitor global, berita besar terpampang: "Skandal Korporasi Nexus Terungkap! Bram dan Elena Menjadi Buronan Dunia Atas Kejahatan Kemanusiaan!"
+Kael berjalan menuju jendela, melihat robot-robot pemerintah yang kini tidak lagi memburunya, melainkan kembali menjalankan tugas merawat alam secara otomatis.
+"Ini baru awal, Bram... Elena..."
+Di dalam game, nama The Architect menjadi legenda yang ditakuti sekaligus dipuja. Serikat Umbra bukan lagi sekadar grup pemulung, melainkan kekuatan penyeimbang dunia.
+Status Akhir Season 1:
+Level: 15.
+Reputasi: Pahlawan Bawah Tanah (Dunia Game) & Buronan Korporasi (Dunia Nyata).
+Z-Points: 10,000 (Hadiah dari donasi pemain yang selamat).
+Posisi: Kael pindah ke Pangkalan Rahasia Bawah Tanah yang sesungguhnya, jauh dari jangkauan siapa pun.`
+    }
+    ];
+
+    let babSekarang = 0;
+
+    function mulaiCerita() {
+        document.getElementById('halaman-sampul').style.display = 'none';
+        document.getElementById('halaman-cerita').style.display = 'block';
+        init();
+    }
+
+    function init() {
+        const select = document.getElementById('select-bab');
+        select.innerHTML = "";
+        daftarCerita.forEach((bab, index) => {
+            let opsi = document.createElement('option');
+            opsi.value = index;
+            opsi.text = bab.judul;
+            select.appendChild(opsi);
+        });
+        tampilkanBab();
+    }
+
+    function tampilkanBab() {
+        const data = daftarCerita[babSekarang];
+        document.getElementById('judul-bab').innerText = data.judul;
+        
+        // MENGGUNAKAN innerHTML agar tag <h3> terbaca sebagai tulisan besar
+        document.getElementById('konten-cerita').innerHTML = data.isi;
+        
+        document.getElementById('select-bab').value = babSekarang;
+        document.getElementById('btn-sebelumnya').disabled = (babSekarang === 0);
+        document.getElementById('btn-berikutnya').disabled = (babSekarang === daftarCerita.length - 1);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function gantiBab(arah) {
+        babSekarang += arah;
+        tampilkanBab();
+    }
+
+    function pilihBabLangsung(indeks) {
+        babSekarang = parseInt(indeks);
+        tampilkanBab();
+    }
+</script>
+
+</body>
+</html>
